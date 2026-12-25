@@ -1,11 +1,16 @@
 {
   "name": "syzygy-foundation-rn",
-  "version": "3.0.0",
+  "version": "3.5.0",
   "author": "Ayush Kumar Sethi (https://github.com/aks5686)",
   "description": "Foundational contracts, primitives, and shared types for the Syzygy React Native ecosystem",
   "license": "MIT",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "testing": ["dist/testing.d.ts"]
+    }
+  },
   "files": [
     "dist",
     "!dist/**/__tests__",

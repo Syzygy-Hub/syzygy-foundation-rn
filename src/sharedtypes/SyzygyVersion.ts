@@ -19,5 +19,5 @@ export const SyzygyVersion = {
     if (a.minor !== b.minor) return a.minor - b.minor;
     return a.patch - b.patch;
   },
-  current: { major: 2, minor: 0, patch: 0 } as SyzygyVersion,
+  current: { major: 3, minor: 5, patch: 0 } as SyzygyVersion,
 };

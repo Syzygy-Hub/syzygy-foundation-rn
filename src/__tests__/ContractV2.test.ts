@@ -1,7 +1,7 @@
 import { MockNetworkClient } from '../testing/mocks/MockNetworkClient';
 import { MockConnectivityProvider } from '../testing/mocks/MockConnectivityProvider';
 import { MockAuthProvider } from '../testing/mocks/MockAuthProvider';
-import { SyzygyFoundationError, type SyzygyFoundationErrorCode } from '../sharedtypes/SyzygyFoundationError';
+import { SyzygyFoundationError, type SyzygyFoundationErrorKind } from '../sharedtypes/SyzygyFoundationError';
 
 describe('ContractV2', () => {
   describe('MockNetworkClient', () => {
@@ -38,7 +38,7 @@ describe('ContractV2', () => {
   });
 
   describe('SyzygyFoundationError', () => {
-    const codes: SyzygyFoundationErrorCode[] = [
+    const kinds: SyzygyFoundationErrorKind[] = [
       'network',
       'authentication',
       'not_found',
@@ -47,10 +47,10 @@ describe('ContractV2', () => {
       'unknown',
     ];
 
-    codes.forEach((code) => {
-      it(`can be constructed with code '${code}' and has correct code property`, () => {
-        const error = new SyzygyFoundationError(code);
-        expect(error.code).toBe(code);
+    kinds.forEach((kind) => {
+      it(`can be constructed with kind '${kind}'`, () => {
+        const error = new SyzygyFoundationError(kind);
+        expect(error.kind).toBe(kind);
         expect(error.name).toBe('SyzygyFoundationError');
         expect(error).toBeInstanceOf(Error);
       });
