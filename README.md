@@ -204,4 +204,4 @@ Contributions are welcome. Please follow the [Syzygy engineering standards](http
 
 ## License
 
-MIT — see [LICENSE](LICENSE)
+MIT — see [LICENSE](LICENSE). Copyright (c) 2026 [Ayush Kumar Sethi](https://github.com/aks5686).
