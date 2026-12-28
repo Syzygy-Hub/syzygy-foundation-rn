@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [3.5.7] - 2026-12-28
+
+### Added
+- `LoadState<T>`: screen state (`loading`, `loaded`, `empty`, `failed`) that keeps the last value during a refresh or failure.
+- `appendPage`: joins the next `Page` onto a `LoadState<Page<T>>`.
+- `isRetryable`: whether an error or error code is worth retrying.
+- `DateFormatting` and `SyzygyDateStyle`: a date formatting contract, with no implementation.
+
 ## [3.5.0] - 2026-12-25
 
 ### Added

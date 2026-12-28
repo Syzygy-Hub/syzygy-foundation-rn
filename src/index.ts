@@ -2,10 +2,13 @@
 export * from './primitives/id/SyzygyID';
 export * from './primitives/pagination/Page';
 export * from './primitives/pagination/PaginationRequest';
+export * from './primitives/pagination/appendPage';
+export * from './primitives/state/LoadState';
 export * from './primitives/time/SyzygyTimestamp';
 export * from './primitives/time/SyzygyDuration';
 export * from './primitives/time/TimeProvider';
 export * from './primitives/time/SystemTimeProvider';
+export * from './primitives/time/DateFormatting';
 export * from './primitives/validation/ValidationResult';
 export * from './primitives/validation/ValidationRule';
 
@@ -40,3 +43,4 @@ export * from './sharedtypes/SyzygyFoundationError';
 export * from './errors/SyzygyErrorSeverity';
 export * from './errors/SyzygyErrorCode';
 export * from './errors/SyzygyError';
+export * from './errors/isRetryable';

@@ -1,4 +1,4 @@
-[![React Native](https://img.shields.io/badge/React%20Native-TypeScript-7F77DD?style=flat)](https://reactnative.dev/) [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-1D9E75?logo=typescript&logoColor=white&style=flat)](https://typescriptlang.org) [![CI](https://img.shields.io/github/actions/workflow/status/Syzygy-Hub/syzygy-foundation-rn/ci.yml?label=ci&style=flat)](https://github.com/Syzygy-Hub/syzygy-foundation-rn/actions/workflows/ci.yml) [![Version](https://img.shields.io/badge/version-3.5.0-D85A30?style=flat)](https://github.com/Syzygy-Hub/syzygy-foundation-rn/releases) [![License](https://img.shields.io/badge/License-MIT-green?style=flat)](LICENSE)
+[![React Native](https://img.shields.io/badge/React%20Native-TypeScript-7F77DD?style=flat)](https://reactnative.dev/) [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-1D9E75?logo=typescript&logoColor=white&style=flat)](https://typescriptlang.org) [![CI](https://img.shields.io/github/actions/workflow/status/Syzygy-Hub/syzygy-foundation-rn/ci.yml?label=ci&style=flat)](https://github.com/Syzygy-Hub/syzygy-foundation-rn/actions/workflows/ci.yml) [![Version](https://img.shields.io/badge/version-3.5.7-D85A30?style=flat)](https://github.com/Syzygy-Hub/syzygy-foundation-rn/releases) [![License](https://img.shields.io/badge/License-MIT-green?style=flat)](LICENSE)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Syzygy-Hub/.github/main/brand/assets/banners/syzygy-banner-dark-1200.png">
@@ -61,7 +61,7 @@ For the full release standard see the [Syzygy-Hub/.github release standard](http
 ## Installation
 
 ```bash
-npm install syzygy-foundation-rn@^3.5.0
+npm install syzygy-foundation-rn@^3.5.7
 ```
 
 ```typescript
@@ -91,6 +91,9 @@ For the full ecosystem architecture see [syzygy-ecosystem.md](https://github.com
 
 ### Primitives
 
+- `LoadState<T>` — screen state: `loading`, `loaded`, `empty` or `failed`; a refresh or failure keeps the last value
+- `appendPage(current, next)` — joins the next `Page` onto a `LoadState<Page<T>>`, ignoring repeated or out-of-order pages
+- `DateFormatting` / `SyzygyDateStyle` — date formatting contract (`short`, `medium`, `time`, `relative`); no implementation here
 - `SyzygyID<T>` — phantom-typed identifier preventing accidental ID mixing
 - `Page<T>` / `PaginationRequest` — paginated data structures
 - `SyzygyTimestamp` / `SyzygyDuration` / `TimeProvider` / `SystemTimeProvider` — cross-platform time primitives
@@ -120,6 +123,7 @@ For the full ecosystem architecture see [syzygy-ecosystem.md](https://github.com
 
 - `SyzygyError` — base error interface
 - `SyzygyErrorCode` — typed, extensible error codes
+- `isRetryable(errorOrCode)` — true for `timeout`, `server_error` and `network_unavailable`
 - `SyzygyErrorSeverity` — error severity levels
 - `SyzygyFoundationError` — a `SyzygyError` with a `kind` and optional `underlyingError`
 
