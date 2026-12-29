@@ -1,4 +1,5 @@
 import type { SyzygyError } from '../../errors/SyzygyError';
+import { deepEqual } from '../../internal/deepEqual';
 
 interface LoadStateMembers<T> {
   /** True only while loading. */
@@ -102,3 +103,17 @@ export const LoadState = {
     return LoadStateValue.make<T>('failed', previous, previous, error);
   },
 };
+
+/**
+ * Whether two states have the same case and content. Values are compared by
+ * structure. Two `failed` states are equal when the error `code` and `message`
+ * are equal and the previous values are equal.
+ */
+export function areLoadStatesEqual<T>(a: LoadState<T>, b: LoadState<T>): boolean {
+  if (a.status !== b.status) return false;
+  if (a.status === 'failed' && b.status === 'failed') {
+    if (a.error.code.rawValue !== b.error.code.rawValue) return false;
+    if (a.error.message !== b.error.message) return false;
+  }
+  return deepEqual(a.value, b.value);
+}

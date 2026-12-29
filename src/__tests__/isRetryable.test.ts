@@ -22,6 +22,15 @@ describe('isRetryable', () => {
     expect(isRetryable(new SyzygyErrorCode('quota_exceeded'))).toBe(false);
   });
 
+  it('retries every server_error_5NN and nothing that only looks like one', () => {
+    for (const status of [500, 503, 599]) {
+      expect(isRetryable(new SyzygyErrorCode(`server_error_${status}`))).toBe(true);
+    }
+    for (const raw of ['server_error_499', 'server_error_600', 'server_error_5000', 'server_error_']) {
+      expect(isRetryable(new SyzygyErrorCode(raw))).toBe(false);
+    }
+  });
+
   it('judges an error through its code', () => {
     expect(isRetryable(new SyzygyFoundationError('network'))).toBe(true);
     expect(isRetryable(new SyzygyFoundationError('cancelled'))).toBe(false);
