@@ -40,7 +40,7 @@ Foundation defines the shared contracts that all peer layers consume. These cont
 
 - React Native 0.71+
 - TypeScript 5.0+
-- Node.js 20+
+- Node.js 22.13+
 
 ## Installation
 

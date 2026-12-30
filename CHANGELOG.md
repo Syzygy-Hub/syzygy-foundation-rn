@@ -10,6 +10,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [3.5.7] - 2026-12-29
 
+### Changed
+- Minimum Node.js raised to 22.13.
+
 ### Added
 - `LoadState<T>`: screen state (`loading`, `loaded`, `empty`, `failed`) that keeps the last value during a refresh or failure.
 - `areLoadStatesEqual`: whether two `LoadState`s have the same case and content.
