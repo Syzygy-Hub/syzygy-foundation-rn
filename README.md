@@ -1,4 +1,4 @@
-[![React Native](https://img.shields.io/badge/React%20Native-TypeScript-7F77DD?style=flat)](https://reactnative.dev/) [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-1D9E75?logo=typescript&logoColor=white&style=flat)](https://typescriptlang.org) [![CI](https://img.shields.io/github/actions/workflow/status/Syzygy-Hub/syzygy-foundation-rn/ci.yml?label=ci&style=flat)](https://github.com/Syzygy-Hub/syzygy-foundation-rn/actions/workflows/ci.yml) [![Version](https://img.shields.io/badge/version-3.5.0-D85A30?style=flat)](https://github.com/Syzygy-Hub/syzygy-foundation-rn/releases) [![License](https://img.shields.io/badge/License-MIT-green?style=flat)](LICENSE)
+[![React Native](https://img.shields.io/badge/React%20Native-TypeScript-7F77DD?style=flat)](https://reactnative.dev/) [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-1D9E75?logo=typescript&logoColor=white&style=flat)](https://typescriptlang.org) [![CI](https://img.shields.io/github/actions/workflow/status/Syzygy-Hub/syzygy-foundation-rn/ci.yml?label=ci&style=flat)](https://github.com/Syzygy-Hub/syzygy-foundation-rn/actions/workflows/ci.yml) [![Version](https://img.shields.io/badge/version-3.5.7-D85A30?style=flat)](https://github.com/Syzygy-Hub/syzygy-foundation-rn/releases) [![License](https://img.shields.io/badge/License-MIT-green?style=flat)](LICENSE)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Syzygy-Hub/.github/main/brand/assets/banners/syzygy-banner-dark-1200.png">
@@ -13,7 +13,7 @@ The root layer of the Syzygy ecosystem — providing SharedTypes, base protocols
 
 syzygy-foundation-rn is the base layer every other Syzygy React Native library depends on. It defines the interfaces that Services implements, the value types that UI and Core consume, and the error types the whole stack shares. Foundation has no network calls, no persistence and no business logic; its few behaviours are small utilities such as ID generation, value equality, the system clock and storage codecs. Swap any implementation in Services or Core by conforming to these contracts; Foundation never needs to change.
 
-## Role in the Syzygy Ecosystem
+### Role in the Syzygy Ecosystem
 
 `syzygy-foundation-rn` is the root layer — the only dependency shared by all peer layers. It depends on nothing. Every peer layer (UI, Core, Services, AI) depends on Foundation and nothing else.
 
@@ -23,28 +23,12 @@ Full ecosystem architecture: [ecosystem-fragment.md](https://github.com/Syzygy-H
 
 Foundation defines the shared contracts that all peer layers consume. These contracts are the abstraction layer that allows UI, Core, Services and AI to each depend on Foundation without depending on each other.
 
-- **`NetworkClientProtocol`** — abstracts HTTP networking so any peer layer can make network requests without depending on a concrete implementation. `syzygy-services-rn` provides the concrete Axios implementation.
-- **`AuthProvider`** — abstracts authentication and token management. `syzygy-services-rn` provides the concrete OAuth and SecureStorage implementations.
-- **`StorageProvider`** — abstracts local persistence. `syzygy-services-rn` provides the concrete SecureStorage implementation.
-- **`LoggerProtocol`** — abstracts logging and observability so all peer layers can log without depending on a specific logging framework.
-- **`WebSocketProvider`** — abstracts WebSocket connections.
-
-## Upgrading to 3.5.0
-
-3.5.0 contains breaking changes to storage, analytics and errors. See the migration list in [CHANGELOG.md](CHANGELOG.md).
-
-## Release Process
-
-Releases follow the Syzygy tag-push release flow:
-
-1. Create a `release/X.X.X` branch
-2. Bump the version in `syzygy.yml`, `package.json`, `package-lock.json`, `SyzygyVersion.current`, the README badge and install line, and `CHANGELOG.md`
-3. Open a PR to `main` and wait for CI to pass
-4. Merge the PR
-5. Push the tag: `git tag X.X.X` and `git push origin X.X.X`
-6. The tag push triggers the org-level release workflow which validates `syzygy.yml` matches the tag, extracts the CHANGELOG entry, publishes to npm, and creates the GitHub Release
-
-For the full release standard see the [Syzygy-Hub/.github release standard](https://github.com/Syzygy-Hub/.github/blob/main/engineering/standards/release-standard.md).
+- **`NetworkClientProtocol`** — abstracts HTTP networking so any peer layer can make network requests without depending on a concrete implementation. `syzygy-services-rn` provides `FetchNetworkClient`.
+- **`AuthProvider`** — abstracts authentication and token management. `syzygy-services-rn` provides `JWTAuthProvider`.
+- **`StorageProvider`** — abstracts local persistence. `syzygy-services-rn` provides `SecureStorageProvider`.
+- **`WebSocketProvider`** — abstracts WebSocket connections. `syzygy-services-rn` provides `NativeWebSocketProvider`.
+- **`ConnectivityProvider`** — abstracts the online/offline state. `syzygy-services-rn` implements it.
+- **`LoggerProtocol`** — abstracts logging so all peer layers can log without depending on a specific logging framework.
 
 ## Platforms
 
@@ -56,12 +40,12 @@ For the full release standard see the [Syzygy-Hub/.github release standard](http
 
 - React Native 0.71+
 - TypeScript 5.0+
-- Node.js 20+
+- Node.js 22.13+
 
 ## Installation
 
 ```bash
-npm install syzygy-foundation-rn@^3.5.0
+npm install syzygy-foundation-rn@^3.5.7
 ```
 
 ```typescript
@@ -91,6 +75,10 @@ For the full ecosystem architecture see [syzygy-ecosystem.md](https://github.com
 
 ### Primitives
 
+- `LoadState<T>` — screen state: `loading`, `loaded`, `empty` or `failed`; a refresh or failure keeps the last value
+- `areLoadStatesEqual(a, b)` — whether two states have the same case and content; `failed` states compare the error `code`, `message` and previous value
+- `appendPage` — joins the next `Page<T>` onto a `LoadState<Page<T>>`; a repeated, old or skipped page number leaves it unchanged
+- `DateFormatting` / `SyzygyDateStyle` — date formatting contract (`short`, `medium`, `time`, `relative`); Foundation ships no implementation
 - `SyzygyID<T>` — phantom-typed identifier preventing accidental ID mixing
 - `Page<T>` / `PaginationRequest` — paginated data structures
 - `SyzygyTimestamp` / `SyzygyDuration` / `TimeProvider` / `SystemTimeProvider` — cross-platform time primitives
@@ -120,6 +108,7 @@ For the full ecosystem architecture see [syzygy-ecosystem.md](https://github.com
 
 - `SyzygyError` — base error interface
 - `SyzygyErrorCode` — typed, extensible error codes
+- `isRetryable(errorOrCode)` — true for `timeout`, `server_error`, `server_error_500` to `server_error_599` and `network_unavailable`
 - `SyzygyErrorSeverity` — error severity levels
 - `SyzygyFoundationError` — a `SyzygyError` with a `kind` and optional `underlyingError`
 
@@ -291,7 +280,7 @@ it('returns response from queue', async () => {
 
 - Async pattern: `Promise`
 - `SyzygyError` extends `Error`
-- `ConnectivityProvider`: controlled — pass `isOffline` prop (no first-party network detection)
+- `ConnectivityProvider`: a contract only; `syzygy-services-rn` ships `ReportedConnectivityProvider` and `PollingConnectivityProvider`, no native detector
 - `SyzygyBuildInfo`: consumer-injected — populate at app startup
 
 ## Contributing
@@ -310,6 +299,23 @@ Contributions are welcome. Please follow the [Syzygy engineering standards](http
 | `npm run test` | Run Jest tests |
 
 > `prepare` and `prebuild` are lifecycle hooks that run automatically — no need to call them directly.
+
+## Releases
+
+Releases follow the Syzygy tag-push release flow:
+
+1. Create a `release/X.X.X` branch
+2. Bump the version in `syzygy.yml`, `package.json`, `package-lock.json`, `SyzygyVersion.current`, the README badge and install line, and `CHANGELOG.md`
+3. Open a PR to `main` and wait for CI to pass
+4. Merge the PR
+5. Push the tag: `git tag X.X.X` and `git push origin X.X.X`
+6. The tag push triggers the org-level release workflow which validates `syzygy.yml` matches the tag, extracts the CHANGELOG entry, publishes to npm, and creates the GitHub Release
+
+For the full release standard see the [Syzygy-Hub/.github release standard](https://github.com/Syzygy-Hub/.github/blob/main/engineering/standards/release-standard.md).
+
+### Upgrading from 3.0.0
+
+3.5.0 contains breaking changes to storage, analytics and errors. See the migration list in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

@@ -8,6 +8,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [3.5.7] - 2026-12-31
+
+### Changed
+- Minimum Node.js raised to 22.13.
+
+### Added
+- `LoadState<T>`: screen state (`loading`, `loaded`, `empty`, `failed`) that keeps the last value during a refresh or failure.
+- `areLoadStatesEqual`: whether two `LoadState`s have the same case and content.
+- `appendPage`: joins the next `Page` onto a `LoadState<Page<T>>`.
+- `isRetryable`: whether an error or error code is worth retrying (`timeout`, `server_error`, `server_error_500` to `server_error_599`, `network_unavailable`).
+- `DateFormatting` and `SyzygyDateStyle`: a date formatting contract, with no implementation.
+
 ## [3.5.0] - 2026-12-25
 
 ### Added
@@ -185,7 +197,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - `tooling/rn/.eslintrc.json` updated with documentation-only comment header
 - README rewritten to Syzygy engineering standard
 
-[Unreleased]: https://github.com/Syzygy-Hub/syzygy-foundation-rn/compare/3.0.0...HEAD
+[Unreleased]: https://github.com/Syzygy-Hub/syzygy-foundation-rn/compare/3.5.7...HEAD
+[3.5.7]: https://github.com/Syzygy-Hub/syzygy-foundation-rn/compare/3.5.0...3.5.7
+[3.5.0]: https://github.com/Syzygy-Hub/syzygy-foundation-rn/compare/3.0.0...3.5.0
 [3.0.0]: https://github.com/Syzygy-Hub/syzygy-foundation-rn/compare/2.0.0...3.0.0
 [2.0.0]: https://github.com/Syzygy-Hub/syzygy-foundation-rn/compare/1.2.0...2.0.0
 [1.2.0]: https://github.com/Syzygy-Hub/syzygy-foundation-rn/compare/1.1.0...1.2.0
